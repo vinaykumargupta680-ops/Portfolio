@@ -1,0 +1,94 @@
+referenceWebsite: "https://touquirakhtar.com/"
+websiteUrl: "https://vinay-portfolio.vercel.app/"   # placeholder; replace after deploy
+
+identity:
+  fullName: "Vinay Kumar Gupta"
+  displayName: "Vinay"
+  profession: "CS | Full Stack Developer"
+  roleLine2: "Open to internships"
+  location: "Ghaziabad, India"
+  availability: "Open to internships"
+  headline: "I build fast, clean websites."
+  intro: "I'm a Computer Science student and full stack developer based in Ghaziabad. I build responsive websites and web apps, from the interface to the backend."
+  about: "I'm Vinay, a Computer Science student and full stack developer from Ghaziabad, India. I build websites and web apps. As part of a team, I built the frontend of Mednexa, a patient case taking management system, using React and Firebase. I'm currently open to internships."
+  portrait: "./assets/portrait.jpg"
+  resume: ""
+  favicon: ""   # generate a simple "V" initials icon
+
+contact:
+  email: "vinaykumargupta680@gmail.com"
+  phone: "9555726151"
+  whatsapp: ""
+  instagram: ""
+  youtube: ""
+  linkedin: "https://www.linkedin.com/in/vinay-kumar-gupta-059985425?utm_source=share_via&utm_content=profile&utm_medium=member_android" 
+  github: "https://github.com/vinaykumargupta680-ops"   
+  behance: ""
+  dribbble: ""
+  otherLinks: []
+
+portfolio:
+  projects:
+    - id: "mednexa"
+      title: "Mednexa"
+      category: "WEB APP"
+      year: "2026"
+      summary: "A patient case taking management system built as my college major project."
+      description: "A team project where I built the frontend, including the patient login and dashboard. Firebase Authentication handles sign-in and Firestore stores the data."
+      role: "Frontend Developer (team project)"
+      tools: ["HTML", "CSS", "JavaScript", "React", "Firebase Authentication", "Firestore"]
+      coverImage: "./assets/projects/mednexa-cover.jpg"
+      gallery: []
+      videoUrl: ""
+      liveUrl: ""
+      sourceUrl: ""
+      featured: true
+    - id: "calculator"
+      title: "Calculator"
+      category: "WEB APP"
+      year: "2026"
+      summary: "A calculator web app."
+      description: ""   # add features here once confirmed
+      role: "Developer"
+      tools: ["HTML", "CSS", "JavaScript"]         # add tech stack once confirmed
+      coverImage: "./assets/projects/calculator-cover.jpg"
+      gallery: []
+      videoUrl: ""
+      liveUrl: ""
+      sourceUrl: ""
+      featured: true
+  featuredProjectIds: ["mednexa", "calculator"]
+  categories: []
+  clientLogos: []
+  processSteps: []
+  skills: []        # add real skills later
+  tools: []
+  experience: []
+  education: []
+  awards: []
+  testimonials: []
+  metrics: []
+
+appearance:
+  style: "cinematic minimal, premium, editorial, refined typography"
+  theme: "dark"
+  background: "#040405"
+  text: "#f2efeb"
+  accent: "#d12031"
+  muted: "#8e8a88"
+  displayFont: "Anton"
+  bodyFont: "Manrope"
+  accentFont: "Caveat"
+  animationIntensity: "balanced"
+  language: "English"
+
+preferences:
+  showAwards: false
+  showEducation: false
+  showExperience: false
+  showBeforeAfter: false
+  showClientLogos: false
+  showTestimonials: false
+  showContactForm: true
+  showDownloadResume: false
+  showProjectArchive: false
