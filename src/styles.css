@@ -402,10 +402,10 @@ textarea {
 /* Hero */
 .hero-section {
   position: relative;
-  min-height: calc(100svh - var(--header-height));
+  min-height: min(calc(100svh - var(--header-height)), 760px);
   display: flex;
   align-items: center;
-  padding-block: clamp(1.4rem, 2.8vw, 2.4rem) clamp(2.5rem, 5vw, 4.25rem);
+  padding-block: clamp(1.4rem, 2.8vw, 2.4rem) clamp(2.25rem, 4vw, 3.5rem);
   overflow: hidden;
 }
 
@@ -1622,22 +1622,37 @@ textarea {
 
 /* Responsive Breakpoints */
 @media (max-width: 1100px) {
+  .hero-section {
+    min-height: auto;
+    padding-block: 1.75rem 2.25rem;
+  }
+
   .hero-inner,
-  .hero-inner.has-portrait,
   .about-grid,
   .contact-grid {
     grid-template-columns: 1fr;
   }
 
+  .hero-inner.has-portrait {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  .hero-portrait-stage {
+    margin-top: 0;
+  }
+
   .hero-portrait-img {
-    width: min(100%, 480px);
+    width: min(100%, 420px);
     max-width: 100%;
   }
 
   .hero-stats-rail {
+    grid-column: 1 / -1;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     justify-self: stretch;
-    margin-top: 0.5rem;
+    margin-top: 0.25rem;
     text-align: left;
   }
 
@@ -1661,6 +1676,70 @@ textarea {
   }
 }
 
+@media (max-width: 720px) {
+  .hero-inner.has-portrait {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .hero-backdrop-word {
+    top: 22%;
+    font-size: clamp(3.6rem, 20vw, 6.8rem);
+  }
+
+  .hero-copy-col {
+    margin-top: 0;
+    padding-block: 0;
+  }
+
+  .hero-fullname {
+    margin-top: 0.9rem;
+  }
+
+  .hero-intro {
+    margin-top: 0.85rem;
+  }
+
+  .hero-actions {
+    margin-top: 1.1rem;
+    gap: 0.65rem;
+  }
+
+  .hero-portrait-stage {
+    margin-top: -0.35rem;
+  }
+
+  .hero-portrait-img {
+    width: min(88vw, 350px);
+  }
+
+  .hero-stats-rail {
+    grid-column: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.15rem;
+    text-align: center;
+  }
+
+  .hero-stat-value {
+    font-size: 1.65rem;
+  }
+
+  .hero-stat-value.hero-stat-text {
+    font-size: 1.15rem;
+  }
+
+  .hero-stat-label {
+    justify-content: center;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+  }
+
+  .section {
+    padding-block: 2.75rem;
+  }
+}
+
 @media (max-width: 600px) {
   .container {
     width: min(var(--container-max), calc(100% - 1.5rem));
@@ -1668,12 +1747,7 @@ textarea {
 
   .hero-section {
     min-height: auto;
-    padding-block: 2.75rem 3.5rem;
-  }
-
-  .hero-stats-rail {
-    grid-template-columns: 1fr;
-    gap: 0.9rem;
+    padding-block: 1.25rem 2rem;
   }
 
   .motion-toggle-text {
