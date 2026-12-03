@@ -19,7 +19,7 @@ export const site = {
     availability: "Open to internships",
     headline: "I build fast, clean websites.",
     intro:
-      "I'm a Computer Science student and full stack developer based in Ghaziabad. I build responsive websites and web apps, from the interface to the backend.",
+      "I am a Computer Science student with a strong interest in Full Stack Web Development, from the interface to the backend.",
     about:
       "I'm Vinay, a Computer Science student and full stack developer from Ghaziabad, India. I build websites and web apps. As part of a team, I built the frontend of Mednexa, a patient case taking management system, using React and Firebase. I'm currently open to internships.",
     portrait: "./assets/portrait.jpg",
@@ -31,8 +31,9 @@ export const site = {
     email: "vinaykumargupta680@gmail.com",
     formEndpoint: "https://formsubmit.co/ajax/vinaykumargupta680@gmail.com",
     phone: "9555726151",
-    whatsapp: "",
-    instagram: "",
+    whatsapp: "9555726151",
+    instagram:
+      "https://www.instagram.com/_vinay._gupta?dmpr=MTV0YTJ0Zmg4azN3dg==",
     youtube: "",
     linkedin:
       "https://www.linkedin.com/in/vinay-kumar-gupta-059985425?utm_source=share_via&utm_content=profile&utm_medium=member_android",
@@ -82,3 +83,20 @@ export const site = {
 };
 
 export const motionEase = [0.22, 1, 0.36, 1];
+
+/**
+ * Builds a WhatsApp draft URL from a phone number string.
+ * Prepends India's country code (91) for 10-digit numbers when location is India.
+ */
+export function buildWhatsAppUrl(rawNumber) {
+  const digits = String(rawNumber || "").replace(/\D/g, "");
+  if (!digits) return "";
+  const normalized =
+    digits.length === 10 &&
+    site.identity.location?.toLowerCase().includes("india")
+      ? `91${digits}`
+      : digits;
+  return `https://wa.me/${normalized}?text=${encodeURIComponent(
+    `Hi ${site.identity.displayName}, I saw your portfolio and would like to connect.`
+  )}`;
+}

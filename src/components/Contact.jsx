@@ -1,13 +1,24 @@
-import { Check, Copy, ExternalLink, Github, Linkedin, Mail, Phone, Send } from "lucide-react";
+import {
+  Check,
+  Copy,
+  ExternalLink,
+  Github,
+  Instagram,
+  Linkedin,
+  Mail,
+  MessageCircle,
+  Phone,
+  Send,
+} from "lucide-react";
 import { useState } from "react";
-import { site } from "../config/site.js";
+import { site, buildWhatsAppUrl } from "../config/site.js";
 import { BlueprintReveal, ScrollPrintText } from "./ScrollReveal.jsx";
 
 function buildSocialLinks(contact) {
   const candidates = [
     { key: "github", label: "GitHub", url: contact.github, icon: Github },
     { key: "linkedin", label: "LinkedIn", url: contact.linkedin, icon: Linkedin },
-    { key: "instagram", label: "Instagram", url: contact.instagram },
+    { key: "instagram", label: "Instagram", url: contact.instagram, icon: Instagram },
     { key: "youtube", label: "YouTube", url: contact.youtube },
     { key: "behance", label: "Behance", url: contact.behance },
     { key: "dribbble", label: "Dribbble", url: contact.dribbble },
@@ -15,14 +26,13 @@ function buildSocialLinks(contact) {
 
   const links = candidates.filter((item) => Boolean(item.url));
 
-  const whatsappDigits = String(contact.whatsapp || "").replace(/\D/g, "");
-  if (whatsappDigits) {
+  const whatsappUrl = buildWhatsAppUrl(contact.whatsapp);
+  if (whatsappUrl) {
     links.push({
       key: "whatsapp",
       label: "WhatsApp",
-      url: `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-        `Hi ${site.identity.displayName}, I saw your portfolio and would like to connect.`
-      )}`,
+      url: whatsappUrl,
+      icon: MessageCircle,
     });
   }
 

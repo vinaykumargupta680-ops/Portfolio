@@ -1,10 +1,11 @@
-import { ArrowUp, Github, Linkedin } from "lucide-react";
-import { site } from "../config/site.js";
+import { ArrowUp, Github, Instagram, Linkedin, MessageCircle } from "lucide-react";
+import { buildWhatsAppUrl, site } from "../config/site.js";
 import { BlueprintReveal } from "./ScrollReveal.jsx";
 
 export function Footer() {
   const year = new Date().getFullYear();
   const { identity, contact } = site;
+  const whatsappUrl = buildWhatsAppUrl(contact.whatsapp);
 
   return (
     <footer className="site-footer">
@@ -43,6 +44,30 @@ export function Footer() {
             >
               <Linkedin size={15} aria-hidden="true" />
               <span>LinkedIn</span>
+            </a>
+          )}
+          {contact.instagram && (
+            <a
+              href={contact.instagram}
+              className="card-action-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram profile"
+            >
+              <Instagram size={15} aria-hidden="true" />
+              <span>Instagram</span>
+            </a>
+          )}
+          {whatsappUrl && (
+            <a
+              href={whatsappUrl}
+              className="card-action-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
+            >
+              <MessageCircle size={15} aria-hidden="true" />
+              <span>WhatsApp</span>
             </a>
           )}
           {contact.email && (
